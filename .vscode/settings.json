@@ -3,6 +3,7 @@
         "editor.defaultFormatter": "charliermarsh.ruff"
     },
     "cSpell.words": [
+        "elec",
         "pyomo",
         "pypsa",
         "typsa",
