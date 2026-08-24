@@ -2,7 +2,11 @@
 name = "optimal_power_flow"
 version = "0.1.0"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = ["pyomo>=6.10.1", "pypsa>=1.3.0", "typsa"]
+
+[tool.uv.sources]
+typsa = { path = "../typsa/" }
 
 [tool.ruff.lint]
 select = ["B", "DTZ", "E", "F", "I", "N", "PERF", "RUF", "W"]
+ignore = ["E741"]

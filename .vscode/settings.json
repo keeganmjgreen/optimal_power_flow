@@ -3,6 +3,9 @@
         "editor.defaultFormatter": "charliermarsh.ruff"
     },
     "cSpell.words": [
+        "pyomo",
+        "pypsa",
+        "typsa",
         "venv"
     ],
     "editor.codeActionsOnSave": {
