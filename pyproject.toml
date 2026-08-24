@@ -1,0 +1,8 @@
+[project]
+name = "optimal_power_flow"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = []
+
+[tool.ruff.lint]
+select = ["B", "DTZ", "E", "F", "I", "N", "PERF", "RUF", "W"]
