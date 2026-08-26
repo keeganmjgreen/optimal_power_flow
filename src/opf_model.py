@@ -21,6 +21,8 @@ from typsa.components.transformer import (
 )
 from typsa.time_variation import Series, SnapshotsType, TimestampSnapshots
 
+import linear
+
 type Branch[T: SnapshotsType] = Line[T] | Transformer[T]
 
 
@@ -227,11 +229,11 @@ class OptimalPowerFlowModel(pyo.ConcreteModel):
             * model.voltage_magnitudes[bus_k, t]  # type: ignore
             * (
                 model.g[(bus_i, bus_k)]
-                * pyo.cos(  # type: ignore
+                * linear.cos(
                     model.voltage_angles[bus_i, t] - model.voltage_angles[bus_k, t]  # type: ignore
                 )
                 + model.b[(bus_i, bus_k)]
-                * pyo.sin(  # type: ignore
+                * linear.sin(
                     model.voltage_angles[bus_i, t] - model.voltage_angles[bus_k, t]  # type: ignore
                 )
             )
@@ -249,11 +251,11 @@ class OptimalPowerFlowModel(pyo.ConcreteModel):
             * model.voltage_magnitudes[bus_k, t]  # type: ignore
             * (
                 model.g[bus_i, bus_k]
-                * pyo.sin(  # type: ignore
+                * linear.sin(
                     model.voltage_angles[bus_i, t] - model.voltage_angles[bus_k, t]  # type: ignore
                 )
                 - model.b[bus_i, bus_k]
-                * pyo.cos(  # type: ignore
+                * linear.cos(
                     model.voltage_angles[bus_i, t] - model.voltage_angles[bus_k, t]  # type: ignore
                 )
             )
@@ -287,7 +289,7 @@ class OptimalPowerFlowModel(pyo.ConcreteModel):
         y = {"from": model.y_f, "to": model.y_t}[from_or_to]
 
         def real_or_imag(re_or_im: Literal["re", "im"]) -> NumericExpression:
-            trig = {"re": pyo.cos, "im": pyo.sin}[re_or_im]  # type: ignore
+            trig = {"re": linear.cos, "im": linear.sin}[re_or_im]  # type: ignore
             return (
                 model.voltage_magnitudes[bus_i, t]
                 * abs(y[l, bus_i])
